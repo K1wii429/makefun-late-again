@@ -18,6 +18,12 @@ def main() -> None:
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY + "\n")
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    # Read back and validate the way the gate does: 1-199 characters,
+    # not only white space. Fail loudly instead of shipping a bad entry.
+    with open(path, "r", encoding="utf-8") as f:
+        text = f.read().strip()
+    if not 1 <= len(text) <= 199:
+        raise SystemExit(f"invalid entry length: {len(text)}")
 
 
 if __name__ == "__main__":
